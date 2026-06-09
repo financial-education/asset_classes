@@ -1,0 +1,351 @@
+#+title: Asset Classes
+#+author: Matt Brigida, Ph.D.
+#+SETUPFILE: ~/.emacs.d/org-themes/src/readtheorg_inline/readtheorg_inline.theme
+
+* Introduction
+
+An *asset class* is a grouping of investments that exhibit similar financial characteristics, behave similarly in the marketplace, and are subject to the same laws and regulations. Constructing a portfolio across asset classes is the foundation of modern portfolio theory — the goal is to combine assets whose returns are not perfectly correlated, thereby reducing portfolio risk for a given level of expected return.
+
+The key dimensions along which asset classes differ include:
+- Expected return and volatility
+- Liquidity and marketability
+- Sensitivity to macroeconomic factors (inflation, interest rates, GDP growth)
+- Legal structure and regulatory environment
+- Tax treatment
+
+* Equities (Stocks)
+
+** Overview
+
+Common equity represents an ownership stake in a corporation. Equity holders are residual claimants — they receive what remains after all creditors, bondholders, and preferred shareholders are paid. This residual nature makes equities riskier than debt but also creates the potential for higher long-run returns.
+
+Historically, U.S. large-cap equities (S&P 500) have returned approximately 10% per year nominally, or about 7% in real terms, making them the highest-returning major liquid asset class over long horizons.
+
+** Common vs. Preferred Stock
+
+| Feature             | Common Stock                     | Preferred Stock                        |
+|---------------------+----------------------------------+----------------------------------------|
+| Voting rights       | Yes (typically)                  | Rarely                                 |
+| Dividends           | Discretionary, variable          | Fixed, contractually specified         |
+| Priority in default | Lowest (residual)                | Senior to common, junior to debt       |
+| Upside potential    | Unlimited                        | Capped (unless convertible)            |
+| Tax treatment       | Qualified dividend treatment     | Varies; may receive 70% DRD (corps)    |
+
+** Equity Valuation Frameworks
+
+*** Dividend Discount Model (DDM)
+
+For a stock paying a growing perpetual dividend:
+
+\[P_0 = \frac{D_1}{r - g}\]
+
+Where $D_1$ is next year's dividend, $r$ is the required return, and $g$ is the constant dividend growth rate. This model requires $r > g$ and is most applicable to mature, dividend-paying firms.
+
+*** Price Multiples
+
+Practitioners frequently value equities relative to earnings (P/E), book value (P/B), sales (P/S), or cash flow (EV/EBITDA). The appropriate multiple depends on industry, capital structure, and growth profile. Cyclically adjusted metrics — such as the Shiller CAPE ratio — smooth earnings over a 10-year window to reduce business-cycle noise.
+
+** Equity Risk Factors
+
+Building on the CAPM, empirical research has identified persistent return premia associated with:
+
+- *Market (beta)*: Compensation for systematic, non-diversifiable risk.
+- *Size (SMB)*: Small-cap stocks have historically earned a premium over large-caps (Fama-French 1993).
+- *Value (HML)*: High book-to-market (value) stocks have earned a premium over growth stocks.
+- *Momentum (WML)*: Stocks with strong recent 12-month returns tend to continue outperforming over the next 6–12 months (Jegadeesh and Titman 1993; Carhart 1997).
+- *Profitability and Investment*: More profitable firms and firms investing conservatively earn higher expected returns (Fama-French 2015).
+
+** Equity Sub-Classes
+
+- *Domestic vs. International*: Developed market international equities provide geographic diversification; correlation with U.S. equities has increased over time but remains below 1.
+- *Emerging Markets (EM)*: Higher expected returns but higher volatility, lower liquidity, and greater political/currency risk.
+- *Sectors*: Energy, Technology, Financials, Healthcare, etc. exhibit distinct factor loadings and business cycle sensitivities.
+- *REITs (Real Estate Investment Trusts)*: Publicly traded, equity-like instruments backed by real property; discussed further under Real Assets.
+
+* Fixed Income (Bonds)
+
+** Overview
+
+A bond is a debt instrument in which the issuer promises to pay the holder specified cash flows (coupon payments and principal repayment) on defined dates. Fixed income is the largest asset class by outstanding value and serves as the primary tool for managing interest rate exposure, liquidity, and portfolio duration.
+
+** Bond Pricing and Yield
+
+The price of a bond is the present value of its promised cash flows:
+
+\[P = \sum_{t=1}^{T} \frac{C}{(1+y)^t} + \frac{F}{(1+y)^T}\]
+
+Where $C$ is the periodic coupon, $F$ is the face (par) value, $T$ is maturity, and $y$ is the yield to maturity (YTM). The YTM is the internal rate of return assuming all cash flows are reinvested at the same rate and the bond is held to maturity.
+
+** Duration and Convexity
+
+*Modified duration* measures a bond's price sensitivity to yield changes:
+
+\[\frac{\Delta P}{P} \approx -D_{mod} \cdot \Delta y\]
+
+*Convexity* captures the curvature in the price-yield relationship. Because convexity is positive for most bonds, actual price increases exceed the duration approximation when yields fall, and actual price declines are smaller than the duration approximation when yields rise.
+
+** The Yield Curve
+
+The yield curve plots YTM against maturity for bonds of equivalent credit quality (typically U.S. Treasuries). The shape conveys market expectations about future rates and the macroeconomic environment:
+
+- *Normal (upward sloping)*: Long rates exceed short rates; consistent with positive term premium and expectations of rising rates.
+- *Inverted*: Short rates exceed long rates; historically a reliable leading indicator of recession.
+- *Flat*: Small spread between short and long rates; often a transition state.
+
+The *term premium* — the extra yield demanded for holding long-duration bonds — is time-varying and can be estimated via models such as the ACM (Adrian, Crump, Moench) decomposition.
+
+** Fixed Income Sub-Classes
+
+*** U.S. Treasury Securities
+- Bills (< 1 year), Notes (2–10 years), Bonds (> 10 years)
+- Free of default risk; benchmark for pricing all other fixed income
+- TIPS (Treasury Inflation-Protected Securities) provide real return exposure
+
+*** Agency and GSE Securities
+- Issued by government-sponsored enterprises (Fannie Mae, Freddie Mac, Ginnie Mae)
+- Implicit or explicit government backing; slight yield premium over Treasuries
+- Agency mortgage-backed securities (MBS) are the largest segment
+
+*** Mortgage-Backed Securities (MBS)
+- Pools of residential mortgages securitized and tranched by prepayment/credit risk
+- Introduce *prepayment risk* (extension and contraction risk); yields incorporate an *option-adjusted spread (OAS)*
+- Agency MBS carry minimal credit risk but significant prepayment risk; non-agency MBS carry credit risk
+
+*** Corporate Bonds
+- Investment grade (BBB-/Baa3 and above): modest credit spreads, high liquidity
+- High yield ("junk," BB+ and below): wider spreads, equity-like in downturns, lower liquidity
+- Credit spread reflects expected default losses plus a risk premium for default uncertainty and illiquidity
+
+*** Municipal Bonds
+- Issued by state and local governments; interest typically exempt from federal (and often state) income tax
+- Tax-equivalent yield: $y_{taxable} = y_{muni} / (1 - \tau)$
+- Attractive to high-bracket taxable investors; relatively illiquid
+
+*** International and Emerging Market Debt
+- Developed market sovereign bonds (Germany, Japan, UK) provide diversification; often negative real yields in low-rate environments
+- EM sovereign and corporate debt: higher yields but currency risk, political risk, and lower liquidity
+
+* Cash and Cash Equivalents
+
+** Overview
+
+Cash equivalents are short-term, highly liquid instruments with maturities under three months and negligible credit risk. They serve as the risk-free asset in portfolio construction (or proxy thereof) and provide "dry powder" for deploying into other asset classes at attractive valuations.
+
+** Instruments
+
+- *U.S. Treasury Bills*: Benchmark risk-free rate; no credit risk, minimal duration
+- *Money Market Funds*: Pooled vehicles investing in T-bills, repos, commercial paper, and agency paper; maintain $1 NAV under standard regulation
+- *Commercial Paper (CP)*: Unsecured short-term corporate debt; yields slightly above T-bills
+- *Repurchase Agreements (Repos)*: Collateralized short-term lending; critical to dealer financing and monetary policy transmission
+- *Certificates of Deposit (CDs)*: Bank-issued time deposits; FDIC-insured up to applicable limits
+
+** Role in Portfolio Construction
+
+In mean-variance optimization, the risk-free rate determines the *capital market line (CML)*. Portfolios combining the risk-free asset with the tangency portfolio dominate all risky-asset-only portfolios — this is the *two-fund separation theorem*. In practice, T-bill yields represent the opportunity cost of holding equity and serve as the risk-free rate in the CAPM:
+
+\[E[R_i] = R_f + \beta_i (E[R_m] - R_f)\]
+
+* Real Assets
+
+** Real Estate
+
+Real estate encompasses land, residential, commercial, and industrial properties. It provides income (rent), capital appreciation, and inflation hedging, but is highly illiquid and requires substantial capital.
+
+*** Direct vs. Indirect Ownership
+
+- *Direct ownership*: Full control but concentrated, illiquid, requires active management
+- *REITs (Real Estate Investment Trusts)*: Publicly traded; required to distribute ≥90% of taxable income; return profile blends equity (liquidity, market beta) with real estate (income, inflation sensitivity)
+- *Private Real Estate Funds*: Closed-end LP structures (similar to PE); illiquid but may access deal flow unavailable to public markets
+
+*** Valuation
+
+Commercial real estate is valued using the *cap rate*:
+
+\[\text{Value} = \frac{\text{Net Operating Income (NOI)}}{\text{Cap Rate}}\]
+
+Cap rates vary by property type, location, and credit quality of tenants, and compress as interest rates fall and investor demand for yield increases.
+
+** Commodities
+
+Commodities are physical goods traded in standardized contracts: energy (crude oil, natural gas), metals (gold, silver, copper), and agricultural products (corn, wheat, soybeans).
+
+*** Investment Rationale
+
+- *Inflation hedge*: Commodity prices are often a direct input to CPI; strong positive correlation with unexpected inflation.
+- *Low/negative equity correlation in supply shocks*: Supply disruptions raise commodity prices while hurting corporate earnings, potentially providing hedging value.
+- *Diversification*: Historically low correlation with stocks and bonds over long horizons.
+
+*** Roll Return and the Futures Curve
+
+Most commodity exposure is obtained via futures rather than physical holding. Total return to a long futures position equals:
+
+\[\text{Total Return} = \text{Spot Return} + \text{Roll Return} + \text{Collateral Return}\]
+
+The *roll return* is negative in *contango* (futures price > spot) and positive in *backwardation* (futures price < spot). Structural backwardation in commodities with high storage costs (crude oil, natural gas) has historically contributed positive roll returns.
+
+*** Gold
+
+Gold occupies a distinct position: minimal industrial use, no cash flows, and negative carry (storage costs). Its value derives from its role as a store of value and safe-haven asset. Empirically, gold tends to preserve purchasing power over very long horizons and perform well in financial crises, making it a portfolio tail-risk hedge.
+
+** Infrastructure
+
+Infrastructure assets — toll roads, airports, utilities, pipelines — provide essential services with regulated or contracted cash flows. Key characteristics:
+- Long asset lives and stable, inflation-linked revenues
+- High barriers to entry (natural monopolies)
+- Low correlation with public equities over long horizons (though publicly-listed infrastructure is more correlated)
+- Accessed via direct investment, unlisted funds, or listed infrastructure ETFs/funds
+
+* Alternative Investments
+
+** Hedge Funds
+
+Hedge funds are privately organized, lightly regulated investment vehicles that employ a broad range of strategies using leverage, derivatives, and short selling. Performance is measured against absolute return benchmarks rather than market indices.
+
+*** Major Strategy Categories
+
+| Strategy              | Description                                                  | Typical Beta |
+|-----------------------+--------------------------------------------------------------+--------------|
+| Long/Short Equity     | Net long equity with short book to reduce market exposure    | 0.3–0.6      |
+| Global Macro          | Directional bets on currencies, rates, equities, commodities | Variable     |
+| Merger Arbitrage      | Captures spread between deal price and current price        | Low          |
+| Convertible Arbitrage | Long convertible bond, short underlying equity              | Low          |
+| Distressed Credit     | Investing in defaulted or near-default securities           | Moderate     |
+| Managed Futures (CTA) | Trend following across futures markets                       | Low/Negative |
+
+*** Fee Structure and Alpha vs. Beta
+
+The traditional "2 and 20" fee structure (2% management fee, 20% performance fee above a high-water mark) significantly reduces net investor returns. Academic research (Fung and Hsieh; Getmansky, Lo, Makarov) documents that much reported alpha can be explained by exposure to systematic risk factors (illiquidity premium, option-like payoffs) rather than manager skill.
+
+** Private Equity
+
+Private equity (PE) invests in companies not publicly listed on exchanges. The two main forms are:
+
+*** Leveraged Buyouts (LBO)
+
+A financial sponsor acquires a company using primarily debt financing (60–80% leverage at closing). Value creation comes from:
+1. *Financial engineering*: Debt paydown from operating cash flows
+2. *Operational improvements*: Margin expansion, revenue growth, cost reduction
+3. *Multiple expansion*: Selling at a higher EV/EBITDA multiple than the purchase multiple
+
+The Internal Rate of Return (IRR) is highly sensitive to entry multiple, exit multiple, leverage, and holding period. The J-curve effect reflects negative early cash flows (capital calls plus fees) before realizations.
+
+*** Venture Capital (VC)
+
+VC funds invest in early-stage companies with high growth potential. Returns follow a power-law distribution — a small number of "home run" investments drive fund-level returns. Key metrics include:
+- *MOIC (Multiple on Invested Capital)*: Total value / invested capital
+- *IRR*: Sensitive to timing of cash flows; less meaningful for early-stage due to long holding periods
+
+*** Performance and the PME
+
+Comparing PE returns to public market equivalents requires a *Public Market Equivalent (PME)* analysis, which discounts actual PE cash flows at public market returns. Research (Harris, Jenkinson, Kaplan) suggests top-quartile PE funds consistently outperform public markets, but median and bottom-quartile funds do not after fees.
+
+** Private Credit (Private Debt)
+
+Private credit provides debt financing to companies outside the public bond market. It has grown substantially since 2008 as banks reduced direct lending to middle-market companies. Instruments include:
+
+- *Senior secured direct lending*: Floating rate, covenant-heavy; 1st lien priority
+- *Mezzanine debt*: Subordinated; higher yield with equity "kickers" (warrants)
+- *Distressed debt*: Purchasing discounted debt of financially stressed companies
+- *Special situations*: Bespoke, complex financings not fitting standard categories
+
+Yields in private credit significantly exceed equivalently-rated public bonds, reflecting the *illiquidity premium*.
+
+* Portfolio Construction Across Asset Classes
+
+** Diversification and Correlation
+
+The variance of a two-asset portfolio is:
+
+\[\sigma_p^2 = w_1^2 \sigma_1^2 + w_2^2 \sigma_2^2 + 2 w_1 w_2 \sigma_1 \sigma_2 \rho_{12}\]
+
+Diversification benefits increase as $\rho_{12}$ decreases. Critically, correlations are not static — they tend to increase sharply in market crises (correlation breakdown), precisely when diversification is most needed.
+
+** Strategic vs. Tactical Asset Allocation
+
+- *Strategic Asset Allocation (SAA)*: Long-run policy weights reflecting investor risk tolerance, time horizon, and liabilities. Driven by long-run expected returns, volatilities, and correlations (e.g., Black-Litterman framework).
+- *Tactical Asset Allocation (TAA)*: Short-run deviations from SAA based on valuation signals, momentum, or macroeconomic forecasts. Evidence for consistent TAA skill is mixed.
+
+** Risk Parity
+
+Rather than allocating capital equally across asset classes, *risk parity* allocates risk (volatility contribution) equally. Because bonds have much lower volatility than equities, risk parity portfolios hold more bonds and employ leverage to achieve equity-like returns. The approach is theoretically grounded in the observation that equity-heavy portfolios concentrate risk in a single factor (equity market beta).
+
+** The Endowment Model
+
+Pioneered by David Swensen at Yale, the endowment model (or "Yale model") significantly overweights illiquid alternatives — private equity, venture capital, real assets, and hedge funds — relative to traditional stocks and bonds. The model is predicated on:
+1. Compensation for bearing illiquidity
+2. Access to manager alpha in less efficient markets
+3. Long investment horizons that allow riding out illiquidity
+
+Critics note the model requires truly long horizons, access to top-quartile managers, and tolerance for large drawdowns, conditions not met by most investors.
+
+* Risk Measures and Performance Evaluation
+
+** Return-to-Risk Ratios
+
+| Measure             | Formula                                        | Notes                                     |
+|---------------------+------------------------------------------------+-------------------------------------------|
+| Sharpe Ratio        | $(R_p - R_f) / \sigma_p$                       | Total volatility; sensitive to non-normality |
+| Treynor Ratio       | $(R_p - R_f) / \beta_p$                        | Systematic risk only; appropriate if well-diversified |
+| Sortino Ratio       | $(R_p - R_{target}) / \sigma_{downside}$       | Penalizes downside volatility only        |
+| Calmar Ratio        | $R_p / |\text{Max Drawdown}|$                  | Relevant for trend-following strategies   |
+| Information Ratio   | $\alpha / \sigma_{\text{active}}$              | Consistency of active return per unit of tracking error |
+
+** Drawdown and Tail Risk
+
+*Maximum drawdown* is the largest peak-to-trough decline over a period. *Value at Risk (VaR)* estimates the loss threshold not exceeded with probability $(1 - \alpha)$. *Conditional VaR (CVaR / Expected Shortfall)* averages losses in the tail beyond VaR and is a coherent risk measure preferred by regulators and sophisticated practitioners.
+
+The assumption of normally distributed returns understates tail risk for most asset classes. Fat tails, skewness, and time-varying volatility (GARCH effects) are empirically documented across equities, fixed income, and alternatives.
+
+** Liquidity Risk
+
+Liquidity risk is the risk that a position cannot be closed without significant price impact. It is particularly relevant for:
+- Small-cap and micro-cap equities
+- High-yield and distressed bonds
+- Private equity and venture capital
+- Real estate
+- Certain hedge fund strategies
+
+The *bid-ask spread* and *Amihud illiquidity ratio* (|return| / dollar volume) are common measures of market liquidity. Liquidity dried up severely during the 2008 financial crisis and COVID-19 shock, demonstrating that liquidity risk is correlated with other risk factors.
+
+* Tax Considerations Across Asset Classes
+
+Tax treatment varies significantly across asset classes and materially affects after-tax returns:
+
+- *Long-term capital gains* (assets held > 1 year): Taxed at preferential rates (0%, 15%, or 20% plus 3.8% NIIT for high-income earners)
+- *Short-term capital gains and ordinary income*: Taxed at ordinary income rates (up to 37% federal)
+- *Qualified dividends*: Taxed at long-term capital gains rates
+- *Municipal bond interest*: Federally exempt; may be state-exempt
+- *REIT dividends*: Mostly ordinary income; 20% pass-through deduction available under current law
+- *Carried interest*: PE and hedge fund managers' performance fees taxed at capital gains rates (subject to 3-year holding period for PE)
+
+Asset location — placing tax-inefficient assets (bonds, REITs, high-turnover strategies) in tax-deferred accounts and tax-efficient assets (index funds, municipal bonds) in taxable accounts — is a key dimension of after-tax portfolio optimization.
+
+* Summary
+
+| Asset Class         | Expected Return  | Risk (Vol)   | Liquidity  | Inflation Hedge | Key Risk Factor                    |
+|---------------------+------------------+--------------+------------+-----------------+------------------------------------|
+| U.S. Equities       | High             | High         | High       | Moderate        | Equity market beta                 |
+| Intl Developed Eq.  | High             | High         | High       | Moderate        | Equity beta + currency             |
+| Emerging Market Eq. | Very High        | Very High    | Moderate   | Moderate        | EM risk premium + political risk   |
+| Investment Grade FI | Low–Moderate     | Low–Moderate | High       | Negative        | Duration + credit spread           |
+| High Yield FI       | Moderate         | Moderate     | Moderate   | Weak            | Credit spread + equity correlation |
+| Cash                | Very Low         | Very Low     | Very High  | None            | Reinvestment risk                  |
+| Real Estate (REIT)  | Moderate–High    | High         | High       | Strong          | Interest rate + credit             |
+| Commodities         | Low (spot)       | Very High    | High       | Very Strong     | Roll return + supply shocks        |
+| Private Equity      | Very High        | Very High    | Very Low   | Moderate        | Illiquidity + leverage             |
+| Hedge Funds         | Moderate         | Moderate     | Low        | Variable        | Strategy-specific                  |
+| Private Credit      | Moderate–High    | Moderate     | Very Low   | Moderate (float)| Credit + illiquidity               |
+| Infrastructure      | Moderate         | Low–Moderate | Very Low   | Strong          | Regulatory + political             |
+
+A well-constructed multi-asset portfolio balances the return-enhancing role of equities, alternatives, and real assets against the risk-mitigating role of high-quality fixed income and cash, with careful attention to factor exposures, liquidity needs, time horizon, and tax efficiency.
+
+* References and Further Reading
+
+- Bodie, Kane, and Marcus. /Investments/. McGraw-Hill. (Standard graduate investments text)
+- Fabozzi, F. /Fixed Income Mathematics/. (Bond pricing, duration, convexity)
+- Fama, E. and French, K. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." /Journal of Financial Economics/.
+- Ilmanen, A. /Expected Returns/. Wiley. (Comprehensive empirical treatment of all asset classes)
+- Swensen, D. /Pioneering Portfolio Management/. Free Press. (Endowment model)
+- Kaplan, S. and Schoar, A. (2005). "Private Equity Performance." /Journal of Finance/. (PE benchmarking)
+- Lo, A. (2008). /Hedge Funds: An Analytic Perspective/. Princeton University Press.
+- Ang, A. /Asset Management: A Systematic Approach to Factor Investing/. Oxford University Press.
